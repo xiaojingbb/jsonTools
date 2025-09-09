@@ -47,6 +47,14 @@ class JSONFormatter {
     }
 
     bindEvents() {
+        // 缩进设置变更事件
+        this.indentSelect.addEventListener('change', () => {
+            // 如果输出区域有内容，重新格式化
+            if (this.outputJson.textContent && this.outputJson.textContent.trim()) {
+                this.formatJSON();
+            }
+        });
+        
         // 主要功能按钮
         this.formatBtn.addEventListener('click', () => this.formatJSON());
         this.compressBtn.addEventListener('click', () => this.compressJSON());
