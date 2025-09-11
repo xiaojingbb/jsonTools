@@ -3,6 +3,7 @@ class JSONFormatter {
         this.initElements();
         this.bindEvents();
         this.appliedFixes = [];
+        this.initI18n();
     }
 
     initElements() {
@@ -44,6 +45,81 @@ class JSONFormatter {
         this.charCount = document.getElementById('charCount');
         this.lineCount = document.getElementById('lineCount');
         this.sizeCount = document.getElementById('sizeInfo');
+        
+        // 国际化相关元素
+        this.languageBtn = document.getElementById('languageBtn');
+        this.languageMenu = document.getElementById('languageMenu');
+        this.currentLangText = document.getElementById('currentLangText');
+    }
+
+    initI18n() {
+        // 绑定语言切换事件
+        if (this.languageBtn) {
+            this.languageBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                this.toggleLanguageMenu();
+            });
+        }
+
+        // 绑定语言选项事件
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const lang = option.getAttribute('data-lang');
+                this.switchLanguage(lang);
+            });
+        });
+
+        // 点击外部关闭语言菜单
+        document.addEventListener('click', (e) => {
+            if (this.languageMenu && !this.languageBtn.contains(e.target) && !this.languageMenu.contains(e.target)) {
+                this.languageMenu.classList.remove('show');
+            }
+        });
+
+        // 监听语言变化事件
+        document.addEventListener('languageChanged', (e) => {
+            this.onLanguageChanged(e.detail.language);
+        });
+
+        // 初始化语言显示
+        this.updateLanguageDisplay();
+    }
+
+    toggleLanguageMenu() {
+        if (this.languageMenu) {
+            this.languageMenu.classList.toggle('show');
+        }
+    }
+
+    switchLanguage(lang) {
+        if (window.i18n) {
+            window.i18n.switchLanguage(lang);
+            this.languageMenu.classList.remove('show');
+        }
+    }
+
+    onLanguageChanged(language) {
+        this.updateLanguageDisplay();
+        // 重新设置状态文本
+        if (this.statusText && this.statusText.textContent === '就绪') {
+            this.setStatus(window.i18n.t('status.ready'), 'info');
+        }
+    }
+
+    updateLanguageDisplay() {
+        if (window.i18n && this.currentLangText) {
+            const currentLang = window.i18n.getCurrentLanguage();
+            this.currentLangText.textContent = currentLang === 'zh' ? '中文' : 'English';
+            
+            // 更新语言选项的激活状态
+            document.querySelectorAll('.language-option').forEach(option => {
+                const lang = option.getAttribute('data-lang');
+                option.classList.toggle('active', lang === currentLang);
+            });
+        }
     }
 
     bindEvents() {
@@ -194,7 +270,7 @@ class JSONFormatter {
     formatJSON() {
         const input = this.inputJson.value.trim();
         if (!input) {
-            this.setStatus('请输入 JSON 数据', 'info');
+            this.setStatus(window.i18n.t('status.error.empty'), 'info');
             return;
         }
 
@@ -204,18 +280,18 @@ class JSONFormatter {
             const formatted = JSON.stringify(parsed, null, indent);
             
             this.outputJson.innerHTML = this.highlightJSON(formatted);
-            this.setStatus('格式化成功', 'success');
+            this.setStatus(window.i18n.t('status.success.format'), 'success');
             this.updateStats();
         } catch (error) {
-            this.outputJson.innerHTML = '<div class="error"><i class="fas fa-exclamation-triangle"></i> JSON 格式错误: ' + error.message + '</div>';
-            this.setStatus('语法错误: ' + error.message, 'error');
+            this.outputJson.innerHTML = '<div class="error"><i class="fas fa-exclamation-triangle"></i> ' + window.i18n.t('status.error.format') + ': ' + error.message + '</div>';
+            this.setStatus(window.i18n.t('status.error.syntax') + ': ' + error.message, 'error');
         }
     }
 
     compressJSON() {
         const input = this.inputJson.value.trim();
         if (!input) {
-            this.setStatus('请输入 JSON 数据', 'info');
+            this.setStatus(window.i18n.t('status.error.empty'), 'info');
             return;
         }
 
@@ -224,18 +300,18 @@ class JSONFormatter {
             const compressed = JSON.stringify(parsed);
             
             this.outputJson.innerHTML = this.highlightJSON(compressed);
-            this.setStatus('压缩成功', 'success');
+            this.setStatus(window.i18n.t('status.success.compress'), 'success');
             this.updateStats();
         } catch (error) {
-            this.outputJson.innerHTML = '<div class="error"><i class="fas fa-exclamation-triangle"></i> JSON 格式错误: ' + error.message + '</div>';
-            this.setStatus('JSON 格式错误', 'error');
+            this.outputJson.innerHTML = '<div class="error"><i class="fas fa-exclamation-triangle"></i> ' + window.i18n.t('status.error.format') + ': ' + error.message + '</div>';
+            this.setStatus(window.i18n.t('status.error.format'), 'error');
         }
     }
 
     validateJSON(showStatus = true) {
         const input = this.inputJson.value.trim();
         if (!input) {
-            if (showStatus) this.setStatus('请输入 JSON 数据', 'info');
+            if (showStatus) this.setStatus(window.i18n.t('status.error.empty'), 'info');
             return false;
         }
 
@@ -246,29 +322,29 @@ class JSONFormatter {
             this.outputJson.innerHTML = '<div class="success">' +
                 '<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">' +
                     '<i class="fas fa-check-circle" style="color: var(--success-color); font-size: 1.2rem;"></i>' +
-                    '<span style="font-weight: 500;">JSON 格式正确</span>' +
+                    '<span style="font-weight: 500;">' + window.i18n.t('validate.correct') + '</span>' +
                 '</div>' +
                 '<div style="margin-top: 1rem; font-family: monospace;">' +
-                    '<div>类型: ' + stats.type + '</div>' +
-                    '<div>键数量: ' + stats.keys + '</div>' +
-                    '<div>嵌套深度: ' + stats.depth + '</div>' +
-                    '<div>文件大小: ' + this.formatBytes(stats.size) + '</div>' +
+                    '<div>' + window.i18n.t('validate.type') + ': ' + stats.type + '</div>' +
+                    '<div>' + window.i18n.t('validate.keys') + ': ' + stats.keys + '</div>' +
+                    '<div>' + window.i18n.t('validate.depth') + ': ' + stats.depth + '</div>' +
+                    '<div>' + window.i18n.t('validate.size') + ': ' + this.formatBytes(stats.size) + '</div>' +
                 '</div>' +
             '</div>';
             
-            if (showStatus) this.setStatus('JSON 格式正确', 'success');
+            if (showStatus) this.setStatus(window.i18n.t('status.success.validate'), 'success');
             return true;
         } catch (error) {
             this.outputJson.innerHTML = '<div class="error">' +
                 '<div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">' +
                     '<i class="fas fa-exclamation-triangle" style="color: var(--error-color); font-size: 1.2rem;"></i>' +
-                    '<span style="font-weight: 500;">JSON 格式错误</span>' +
+                    '<span style="font-weight: 500;">' + window.i18n.t('validate.error') + '</span>' +
                 '</div>' +
                 '<div style="margin-top: 1rem;">' +
-                    '错误信息: ' + error.message +
+                    window.i18n.t('validate.errormsg') + ': ' + error.message +
                 '</div>' +
             '</div>';
-            if (showStatus) this.setStatus('JSON 格式错误', 'error');
+            if (showStatus) this.setStatus(window.i18n.t('status.error.format'), 'error');
             return false;
         }
     }
@@ -280,14 +356,14 @@ class JSONFormatter {
     repairJSON() {
         let input = this.inputJson.value.trim();
         if (!input) {
-            this.setStatus('请输入 JSON 数据', 'info');
+            this.setStatus(window.i18n.t('status.error.empty'), 'info');
             return;
         }
 
         // 首先尝试解析原始JSON
         try {
             JSON.parse(input);
-            this.setStatus('JSON格式正确，无需修复', 'success');
+            this.setStatus(window.i18n.t('repair.correct'), 'success');
             return;
         } catch (originalError) {
             console.log('原始JSON错误:', originalError.message);
@@ -313,7 +389,7 @@ class JSONFormatter {
                 
                 this.inputJson.value = formatted;
                 this.outputJson.innerHTML = this.highlightJSON(formatted);
-                this.setStatus('修复成功 (第' + attempts + '轮尝试)', 'success');
+                this.setStatus(window.i18n.t('repair.success') + ' (' + window.i18n.t('repair.attempts') + ' ' + attempts + ')', 'success');
                 this.updateStats();
                 return;
                 
@@ -724,13 +800,13 @@ class JSONFormatter {
     async copyToClipboard() {
         const text = this.outputJson.textContent || this.outputJson.innerText;
         if (!text || text.trim() === '') {
-            this.setStatus('没有内容可复制', 'warning');
+            this.setStatus(window.i18n.t('status.warning.nocopy'), 'warning');
             return;
         }
 
         try {
             await navigator.clipboard.writeText(text);
-            this.setStatus('已复制到剪贴板', 'success');
+            this.setStatus(window.i18n.t('status.success.copy'), 'success');
             this.showCopySuccess();
         } catch (error) {
             console.log('Clipboard API failed, using fallback');
@@ -751,13 +827,13 @@ class JSONFormatter {
         try {
             const successful = document.execCommand('copy');
             if (successful) {
-                this.setStatus('已复制到剪贴板', 'success');
+                this.setStatus(window.i18n.t('status.success.copy'), 'success');
                 this.showCopySuccess();
             } else {
-                this.setStatus('复制失败', 'error');
+                this.setStatus(window.i18n.t('status.error.copy'), 'error');
             }
         } catch (error) {
-            this.setStatus('复制失败', 'error');
+            this.setStatus(window.i18n.t('status.error.copy'), 'error');
         }
         document.body.removeChild(textArea);
     }
@@ -766,7 +842,7 @@ class JSONFormatter {
         // 创建临时的成功提示
         const toast = document.createElement('div');
         toast.className = 'copy-toast';
-        toast.innerHTML = '<i class="fas fa-check"></i> 复制成功';
+        toast.innerHTML = '<i class="fas fa-check"></i> ' + window.i18n.t('status.success.copy');
         document.body.appendChild(toast);
         
         // 显示动画
@@ -799,7 +875,7 @@ class JSONFormatter {
     downloadJSON() {
         const text = this.outputJson.textContent || this.outputJson.innerText;
         if (!text) {
-            this.setStatus('没有内容可下载', 'warning');
+            this.setStatus(window.i18n.t('status.warning.nodownload'), 'warning');
             return;
         }
 
@@ -813,7 +889,7 @@ class JSONFormatter {
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         
-        this.setStatus('文件下载成功', 'success');
+        this.setStatus(window.i18n.t('status.success.download'), 'success');
     }
 
     clearAll() {
@@ -823,12 +899,12 @@ class JSONFormatter {
         try {
             this.inputJson.value = '';
             this.outputJson.innerHTML = '';
-            this.setStatus('已清空所有内容', 'success');
+            this.setStatus(window.i18n.t('status.success.clear'), 'success');
             this.updateStats();
             console.log('Content cleared successfully');
         } catch (error) {
             console.error('Error clearing content:', error);
-            this.setStatus('清空失败', 'error');
+            this.setStatus(window.i18n.t('status.error.clear'), 'error');
         }
     }
 
@@ -886,39 +962,10 @@ class JSONFormatter {
     }
 
     loadSample() {
-        const sampleJSON = {
+        const sampleJSON = window.i18n ? window.i18n.getSampleJSON() : {
             "name": "JSON格式化工具专业版",
             "version": "2.0.0",
-            "description": "功能强大的JSON处理工具",
-            "features": [
-                "格式化与美化",
-                "压缩与验证",
-                "错误修复",
-                "键名排序",
-                "字符串转义",
-                "格式转换"
-            ],
-            "config": {
-                "indent": 4,
-                "sortKeys": false,
-                "validateOnType": true,
-                "autoFormat": false
-            },
-            "conversions": {
-                "supported": ["XML", "CSV", "YAML"],
-                "export": ["JSON", "TXT"],
-                "shortcuts": {
-                    "format": "Ctrl+Enter",
-                    "compress": "Ctrl+Shift+C",
-                    "copy": "Ctrl+Shift+V",
-                    "help": "F1"
-                }
-            },
-            "metadata": {
-                "created": "2025-01-09",
-                "author": "CodeBuddy",
-                "license": "MIT"
-            }
+            "description": "功能强大的JSON处理工具"
         };
 
         this.inputJson.value = JSON.stringify(sampleJSON, null, 2);
@@ -999,5 +1046,10 @@ class JSONFormatter {
 // 初始化应用
 let jsonFormatter;
 window.addEventListener('DOMContentLoaded', () => {
+    // 确保国际化系统已加载
+    if (window.i18n) {
+        window.i18n.updateUI();
+    }
+    
     jsonFormatter = new JSONFormatter();
 });

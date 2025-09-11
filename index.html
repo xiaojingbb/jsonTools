@@ -3,40 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON 格式化工具 - 专业版</title>
+    <title data-i18n="page.title">JSON 格式化工具 - 专业版</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1><i class="fas fa-code"></i> JSON 格式化工具</h1>
-            <p class="subtitle">专业的JSON处理、验证和格式化工具</p>
+            <div class="header-content">
+                <div class="header-main">
+                    <h1><i class="fas fa-code"></i> <span data-i18n="header.title">JSON 格式化工具</span></h1>
+                    <p class="subtitle" data-i18n="header.subtitle">专业的JSON处理、验证和格式化工具</p>
+                </div>
+                <div class="language-switcher">
+                    <button id="languageBtn" class="btn-language" title="Switch Language / 切换语言">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLangText">中文</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div id="languageMenu" class="language-menu">
+                        <button class="language-option" data-lang="zh">
+                            <i class="fas fa-flag"></i> <span data-i18n="language.chinese">中文</span>
+                        </button>
+                        <button class="language-option" data-lang="en">
+                            <i class="fas fa-flag"></i> <span data-i18n="language.english">English</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </header>
         
         <div class="toolbar">
             <div class="toolbar-section">
-                <label>缩进设置:</label>
+                <label data-i18n="toolbar.indent">缩进设置:</label>
                 <select id="indentSelect" class="form-control">
-                    <option value="2">2 个空格</option>
-                    <option value="4" selected>4 个空格</option>
-                    <option value="6">6 个空格</option>
-                    <option value="8">8 个空格</option>
-                    <option value="tab">Tab 缩进</option>
+                    <option value="2" data-i18n="toolbar.indent.2spaces">2 个空格</option>
+                    <option value="4" selected data-i18n="toolbar.indent.4spaces">4 个空格</option>
+                    <option value="6" data-i18n="toolbar.indent.6spaces">6 个空格</option>
+                    <option value="8" data-i18n="toolbar.indent.8spaces">8 个空格</option>
+                    <option value="tab" data-i18n="toolbar.indent.tab">Tab 缩进</option>
                 </select>
             </div>
             
             <div class="toolbar-section">
                 <div class="select-dropdown">
                     <button id="selectBtn" class="btn btn-secondary">
-                        <i class="fas fa-file-import"></i> 选择 <i class="fas fa-chevron-down"></i>
+                        <i class="fas fa-file-import"></i> <span data-i18n="select.button">选择</span> <i class="fas fa-chevron-down"></i>
                     </button>
                     <div id="selectMenu" class="dropdown-menu">
                         <button id="selectSampleBtn" class="dropdown-item">
-                            <i class="fas fa-file-code"></i> 选择示例 JSON
+                            <i class="fas fa-file-code"></i> <span data-i18n="select.sample">选择示例 JSON</span>
                         </button>
                         <button id="selectFileBtn" class="dropdown-item">
-                            <i class="fas fa-folder-open"></i> 选择本地文件
+                            <i class="fas fa-folder-open"></i> <span data-i18n="select.file">选择本地文件</span>
                         </button>
                     </div>
                 </div>
@@ -44,45 +63,45 @@
             
             <div class="toolbar-section">
                 <div class="button-group">
-                    <button id="formatBtn" class="btn btn-primary" title="格式化JSON (Ctrl+Enter)">
-                        <i class="fas fa-magic"></i> 格式化
+                    <button id="formatBtn" class="btn btn-primary" data-i18n-title="tooltip.format" title="格式化JSON (Ctrl+Enter)">
+                        <i class="fas fa-magic"></i> <span data-i18n="btn.format">格式化</span>
                     </button>
-                    <button id="compressBtn" class="btn btn-secondary" title="压缩JSON">
-                        <i class="fas fa-compress"></i> 压缩
+                    <button id="compressBtn" class="btn btn-secondary" data-i18n-title="tooltip.compress" title="压缩JSON">
+                        <i class="fas fa-compress"></i> <span data-i18n="btn.compress">压缩</span>
                     </button>
-                    <button id="validateBtn" class="btn btn-info" title="验证JSON">
-                        <i class="fas fa-check-circle"></i> 验证
-                    </button>
-                </div>
-            </div>
-            
-            <div class="toolbar-section">
-                <div class="button-group">
-                    <button id="repairBtn" class="btn btn-warning" title="修复JSON错误">
-                        <i class="fas fa-wrench"></i> 修复
-                    </button>
-                    <button id="keyOrderBtn" class="btn btn-secondary" title="按键名排序">
-                        <i class="fas fa-sort-alpha-down"></i> 排序
-                    </button>
-                    <button id="escapeBtn" class="btn btn-secondary" title="转义JSON字符串">
-                        <i class="fas fa-quote-right"></i> 转义
-                    </button>
-                    <button id="unescapeBtn" class="btn btn-secondary" title="反转义JSON字符串">
-                        <i class="fas fa-quote-left"></i> 反转义
+                    <button id="validateBtn" class="btn btn-info" data-i18n-title="tooltip.validate" title="验证JSON">
+                        <i class="fas fa-check-circle"></i> <span data-i18n="btn.validate">验证</span>
                     </button>
                 </div>
             </div>
             
             <div class="toolbar-section">
                 <div class="button-group">
-                    <button id="copyBtn" class="btn btn-success" title="复制结果 (Ctrl+Shift+C)">
-                        <i class="fas fa-copy"></i> 复制
+                    <button id="repairBtn" class="btn btn-warning" data-i18n-title="tooltip.repair" title="修复JSON错误">
+                        <i class="fas fa-wrench"></i> <span data-i18n="btn.repair">修复</span>
                     </button>
-                    <button id="downloadBtn" class="btn btn-info" title="下载JSON文件">
-                        <i class="fas fa-download"></i> 下载
+                    <button id="keyOrderBtn" class="btn btn-secondary" data-i18n-title="tooltip.sort" title="按键名排序">
+                        <i class="fas fa-sort-alpha-down"></i> <span data-i18n="btn.sort">排序</span>
                     </button>
-                    <button id="clearBtn" class="btn btn-danger" title="清空内容 (Esc键 或 Ctrl+Delete 或 双击)">
-                        <i class="fas fa-trash"></i> 清空
+                    <button id="escapeBtn" class="btn btn-secondary" data-i18n-title="tooltip.escape" title="转义JSON字符串">
+                        <i class="fas fa-quote-right"></i> <span data-i18n="btn.escape">转义</span>
+                    </button>
+                    <button id="unescapeBtn" class="btn btn-secondary" data-i18n-title="tooltip.unescape" title="反转义JSON字符串">
+                        <i class="fas fa-quote-left"></i> <span data-i18n="btn.unescape">反转义</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="toolbar-section">
+                <div class="button-group">
+                    <button id="copyBtn" class="btn btn-success" data-i18n-title="tooltip.copy" title="复制结果 (Ctrl+Shift+C)">
+                        <i class="fas fa-copy"></i> <span data-i18n="btn.copy">复制</span>
+                    </button>
+                    <button id="downloadBtn" class="btn btn-info" data-i18n-title="tooltip.download" title="下载JSON文件">
+                        <i class="fas fa-download"></i> <span data-i18n="btn.download">下载</span>
+                    </button>
+                    <button id="clearBtn" class="btn btn-danger" data-i18n-title="tooltip.clear" title="清空内容 (Esc键 或 Ctrl+Delete 或 双击)">
+                        <i class="fas fa-trash"></i> <span data-i18n="btn.clear">清空</span>
                     </button>
                 </div>
             </div>
@@ -92,28 +111,28 @@
             <div class="editor-container">
                 <div class="input-section">
                     <div class="section-header">
-                        <h3><i class="fas fa-edit"></i> 输入 JSON</h3>
+                        <h3><i class="fas fa-edit"></i> <span data-i18n="input.title">输入 JSON</span></h3>
                         <div class="header-actions">
-                            <button id="pasteBtn" class="btn-icon" title="粘贴">
+                            <button id="pasteBtn" class="btn-icon" data-i18n-title="tooltip.paste" title="粘贴">
                                 <i class="fas fa-paste"></i>
                             </button>
-                            <button id="selectAllInputBtn" class="btn-icon" title="全选">
+                            <button id="selectAllInputBtn" class="btn-icon" data-i18n-title="tooltip.selectall" title="全选">
                                 <i class="fas fa-select-all"></i>
                             </button>
                         </div>
                     </div>
-                    <textarea id="inputJson" placeholder="请输入或粘贴 JSON 数据...&#10;&#10;支持功能：&#10;• 自动验证JSON格式&#10;• 语法错误提示&#10;• 拖拽文件上传&#10;• 快捷键操作"></textarea>
+                    <textarea id="inputJson" data-i18n-placeholder="input.placeholder" placeholder="请输入或粘贴 JSON 数据...&#10;&#10;支持功能：&#10;• 自动验证JSON格式&#10;• 语法错误提示&#10;• 拖拽文件上传&#10;• 快捷键操作"></textarea>
                     <input type="file" id="fileInput" accept=".json,.txt" style="display: none;">
                 </div>
                 
                 <div class="output-section">
                     <div class="section-header">
-                        <h3><i class="fas fa-code"></i> 格式化结果</h3>
+                        <h3><i class="fas fa-code"></i> <span data-i18n="output.title">格式化结果</span></h3>
                         <div class="header-actions">
-                            <button id="copyOutputBtn" class="btn-icon" title="复制结果">
+                            <button id="copyOutputBtn" class="btn-icon" data-i18n-title="tooltip.copyoutput" title="复制结果">
                                 <i class="fas fa-copy"></i>
                             </button>
-                            <button id="selectAllOutputBtn" class="btn-icon" title="全选结果">
+                            <button id="selectAllOutputBtn" class="btn-icon" data-i18n-title="tooltip.selectalloutput" title="全选结果">
                                 <i class="fas fa-select-all"></i>
                             </button>
                         </div>
@@ -128,45 +147,45 @@
                         <span id="statusIcon" class="status-icon">
                             <i class="fas fa-circle"></i>
                         </span>
-                        <span id="statusText">就绪</span>
+                        <span id="statusText" data-i18n="status.ready">就绪</span>
                     </div>
                 </div>
                 
                 <div class="stats-section">
                     <div class="stat-item">
                         <i class="fas fa-font"></i>
-                        <span>字符: <strong id="charCount">0</strong></span>
+                        <span><span data-i18n="stats.chars">字符</span>: <strong id="charCount">0</strong></span>
                     </div>
                     <div class="stat-item">
                         <i class="fas fa-list-ol"></i>
-                        <span>行数: <strong id="lineCount">0</strong></span>
+                        <span><span data-i18n="stats.lines">行数</span>: <strong id="lineCount">0</strong></span>
                     </div>
                     <div class="stat-item">
                         <i class="fas fa-weight"></i>
-                        <span>大小: <strong id="sizeInfo">0 B</strong></span>
+                        <span><span data-i18n="stats.size">大小</span>: <strong id="sizeInfo">0 B</strong></span>
                     </div>
                     <div class="stat-item">
                         <i class="fas fa-layer-group"></i>
-                        <span>深度: <strong id="depthInfo">0</strong></span>
+                        <span><span data-i18n="stats.depth">深度</span>: <strong id="depthInfo">0</strong></span>
                     </div>
                     <div class="stat-item">
                         <i class="fas fa-key"></i>
-                        <span>键数: <strong id="keyCount">0</strong></span>
+                        <span><span data-i18n="stats.keys">键数</span>: <strong id="keyCount">0</strong></span>
                     </div>
                 </div>
                 
                 <div class="tools-section">
                     <button id="jsonToXmlBtn" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-exchange-alt"></i> 转XML
+                        <i class="fas fa-exchange-alt"></i> <span data-i18n="tools.xml">转XML</span>
                     </button>
                     <button id="jsonToCsvBtn" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-table"></i> 转CSV
+                        <i class="fas fa-table"></i> <span data-i18n="tools.csv">转CSV</span>
                     </button>
                     <button id="jsonToYamlBtn" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-file-alt"></i> 转YAML
+                        <i class="fas fa-file-alt"></i> <span data-i18n="tools.yaml">转YAML</span>
                     </button>
                     <button id="helpBtn" class="btn btn-outline-secondary btn-sm">
-                        <i class="fas fa-question-circle"></i> 帮助
+                        <i class="fas fa-question-circle"></i> <span data-i18n="tools.help">帮助</span>
                     </button>
                 </div>
             </div>
@@ -176,36 +195,36 @@
         <div id="helpModal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h3><i class="fas fa-question-circle"></i> 使用帮助</h3>
+                    <h3><i class="fas fa-question-circle"></i> <span data-i18n="help.title">使用帮助</span></h3>
                     <button id="closeHelpModal" class="btn-close">
                         <i class="fas fa-times"></i>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="help-content">
-                        <h4>快捷键</h4>
+                        <h4 data-i18n="help.shortcuts">快捷键</h4>
                         <ul>
-                            <li><kbd>Ctrl + Enter</kbd> - 格式化JSON</li>
-                            <li><kbd>Ctrl + Shift + C</kbd> - 压缩JSON</li>
-                            <li><kbd>Ctrl + Shift + V</kbd> - 复制结果</li>
-                            <li><kbd>Ctrl + A</kbd> - 全选内容</li>
-                            <li><kbd>F1</kbd> - 显示帮助</li>
+                            <li><kbd>Ctrl + Enter</kbd> - <span data-i18n="help.shortcut.format">格式化JSON</span></li>
+                            <li><kbd>Ctrl + Shift + C</kbd> - <span data-i18n="help.shortcut.compress">压缩JSON</span></li>
+                            <li><kbd>Ctrl + Shift + V</kbd> - <span data-i18n="help.shortcut.copy">复制结果</span></li>
+                            <li><kbd>Ctrl + A</kbd> - <span data-i18n="help.shortcut.selectall">全选内容</span></li>
+                            <li><kbd>F1</kbd> - <span data-i18n="help.shortcut.help">显示帮助</span></li>
                         </ul>
                         
-                        <h4>功能说明</h4>
+                        <h4 data-i18n="help.features">功能说明</h4>
                         <ul>
-                            <li><strong>格式化</strong> - 美化JSON结构，增加缩进和换行</li>
-                            <li><strong>压缩</strong> - 移除多余空格，最小化JSON体积</li>
-                            <li><strong>验证</strong> - 检查JSON语法是否正确</li>
-                            <li><strong>修复</strong> - 自动修复常见JSON错误</li>
-                            <li><strong>排序</strong> - 按键名字母顺序排列</li>
-                            <li><strong>转义/反转义</strong> - 处理JSON字符串转义</li>
+                            <li><strong data-i18n="btn.format">格式化</strong> - <span data-i18n="help.feature.format">美化JSON结构，增加缩进和换行</span></li>
+                            <li><strong data-i18n="btn.compress">压缩</strong> - <span data-i18n="help.feature.compress">移除多余空格，最小化JSON体积</span></li>
+                            <li><strong data-i18n="btn.validate">验证</strong> - <span data-i18n="help.feature.validate">检查JSON语法是否正确</span></li>
+                            <li><strong data-i18n="btn.repair">修复</strong> - <span data-i18n="help.feature.repair">自动修复常见JSON错误</span></li>
+                            <li><strong data-i18n="btn.sort">排序</strong> - <span data-i18n="help.feature.sort">按键名字母顺序排列</span></li>
+                            <li><strong data-i18n="btn.escape">转义</strong>/<strong data-i18n="btn.unescape">反转义</strong> - <span data-i18n="help.feature.escape">处理JSON字符串转义</span></li>
                         </ul>
                         
-                        <h4>支持的文件格式</h4>
+                        <h4 data-i18n="help.formats">支持的文件格式</h4>
                         <ul>
-                            <li>.json - JSON文件</li>
-                            <li>.txt - 文本文件</li>
+                            <li>.json - <span data-i18n="help.format.json">JSON文件</span></li>
+                            <li>.txt - <span data-i18n="help.format.txt">文本文件</span></li>
                         </ul>
                     </div>
                 </div>
@@ -214,11 +233,12 @@
         
         <footer>
             <div class="footer-content">
-                <p>&copy; 2025 JSON格式化工具</p>
+                <p>&copy; 2025 <span data-i18n="footer.copyright">JSON格式化工具</span></p>
             </div>
         </footer>
     </div>
     
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
